@@ -2,6 +2,13 @@
 from __future__ import annotations
 import os
 import sys
+from pathlib import Path
+
+# Make the repository root importable when this file is run directly.
+PROJECT_ROOT = str(Path(__file__).resolve().parents[1])
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
 import boto3
 from botocore.exceptions import ClientError
 from application.delivery import register_delivery
